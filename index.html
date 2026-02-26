@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIPAA Security Navigator — Interactive Compliance Guide for Healthcare AI &amp; PT Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#F7F8FA;--surface:#FFFFFF;--border:#E2E8F0;--border-lt:#F1F5F9;
+--txt:#0F172A;--muted:#94A3B8;--faint:#CBD5E1;
+--acc:#0EA5E9;--acc-dk:#0284C7;
+--critical:#DC2626;--critical-bg:#FEF2F2;--critical-bdr:#FECACA;
+--high:#F59E0B;--high-bg:#FFFBEB;--high-bdr:#FDE68A;
+--medium:#8B5CF6;--medium-bg:#F5F3FF;--medium-bdr:#DDD6FE;
+--standard:#10B981;--standard-bg:#F0FDF4;--standard-bdr:#A7F3D0;
+--info-bg:#EFF6FF;--info-bdr:#BFDBFE;--info-txt:#1E40AF;
+--sh-sm:0 1px 3px rgba(15,23,42,.04),0 1px 2px rgba(15,23,42,.06);
+--sh-md:0 4px 12px rgba(15,23,42,.06),0 2px 4px rgba(15,23,42,.04);
+--sh-lg:0 8px 30px rgba(15,23,42,.08);
+--r:12px;--rs:8px;--rx:6px;
+}
+body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+.container{max-width:1140px;margin:0 auto;padding:32px 20px 60px}
+
+/* ═══ HEADER ═══ */
+.header{text-align:center;margin-bottom:40px;position:relative}
+.header::after{content:'';position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);width:60px;height:3px;background:linear-gradient(90deg,var(--critical),var(--high),var(--medium),var(--standard));border-radius:3px}
+.header-tag{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.15em;color:var(--acc);text-transform:uppercase;margin-bottom:8px}
+.header h1{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(26px,3.5vw,38px);font-weight:700;line-height:1.15;margin-bottom:8px}
+.header h1 .shield{display:inline-block;margin-right:6px}
+.header .subtitle{font-size:14px;color:var(--muted);max-width:640px;margin:0 auto;line-height:1.5}
+.header .subtitle strong{color:var(--txt);font-weight:600}
+.header .updated{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--faint);margin-top:10px;letter-spacing:.05em}
+
+/* ═══ LEGEND BAR ═══ */
+.legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:32px;padding:14px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--sh-sm)}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600}
+.legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.legend-dot.critical{background:var(--critical)}
+.legend-dot.high{background:var(--high)}
+.legend-dot.medium{background:var(--medium)}
+.legend-dot.standard{background:var(--standard)}
+.legend-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+
+/* ═══ VIEW TABS ═══ */
+.view-tabs{display:flex;justify-content:center;gap:6px;margin-bottom:28px;flex-wrap:wrap}
+.view-tab{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:7px 18px;border:none;border-radius:20px;cursor:pointer;transition:all .25s;background:transparent;color:var(--muted)}
+.view-tab:hover{background:rgba(14,165,233,.08);color:var(--acc)}
+.view-tab.active{background:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(14,165,233,.25)}
+
+/* ═══ HIPAA PILLARS OVERVIEW ═══ */
+.pillars-section{margin-bottom:40px}
+.section-title{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(18px,2.5vw,24px);font-weight:700;margin-bottom:6px}
+.section-desc{font-size:13px;color:var(--muted);margin-bottom:20px;max-width:700px}
+.pillars-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pillar-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--sh-sm);transition:all .3s;position:relative;overflow:hidden;cursor:default}
+.pillar-card:hover{box-shadow:var(--sh-md);transform:translateY(-2px)}
+.pillar-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.pillar-card.privacy::before{background:var(--critical)}
+.pillar-card.security::before{background:var(--high)}
+.pillar-card.breach::before{background:var(--medium)}
+.pillar-card.enforcement::before{background:var(--acc)}
+.pillar-card.omnibus::before{background:var(--standard)}
+.pillar-icon{font-size:28px;margin-bottom:10px}
+.pillar-name{font-family:'Source Serif 4',Georgia,serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.pillar-year{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--faint);letter-spacing:.05em;margin-bottom:8px}
+.pillar-desc{font-size:12px;color:var(--muted);line-height:1.55}
+.pillar-requirements{margin-top:12px;padding-top:12px;border-top:1px solid var(--border-lt)}
+.pillar-req{font-size:11px;color:var(--txt);padding:3px 0;display:flex;align-items:flex-start;gap:6px}
+.pillar-req::before{content:'›';color:var(--acc);font-weight:700;flex-shrink:0;margin-top:-1px}
+
+/* ═══ SCENARIO ANALYZER ═══ */
+.analyzer-section{margin-bottom:40px}
+.analyzer-intro{background:var(--info-bg);border:1px solid var(--info-bdr);border-radius:var(--r);padding:16px 20px;margin-bottom:20px;display:flex;gap:12px;align-items:flex-start}
+.analyzer-intro .ai-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.analyzer-intro p{font-size:12px;color:var(--info-txt);line-height:1.55}
+.analyzer-intro strong{font-weight:700}
+.scenario-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.scenario-tab{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;padding:6px 14px;border:1.5px solid var(--border);border-radius:20px;cursor:pointer;transition:all .25s;background:var(--surface);color:var(--muted)}
+.scenario-tab:hover{border-color:var(--acc);color:var(--acc)}
+.scenario-tab.active{border-color:var(--acc);background:rgba(14,165,233,.06);color:var(--acc)}
+.scenario-panel{display:none}
+.scenario-panel.active{display:block}
+
+/* ═══ DATA FLOW DIAGRAM ═══ */
+.flow-diagram{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--sh-sm);margin-bottom:20px;overflow-x:auto}
+.flow-title{font-family:'Source Serif 4',Georgia,serif;font-size:16px;font-weight:700;margin-bottom:4px}
+.flow-subtitle{font-size:11px;color:var(--muted);margin-bottom:20px}
+.flow-container{display:flex;align-items:center;gap:0;justify-content:center;flex-wrap:wrap;min-height:120px}
+.flow-node{background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);padding:12px 16px;text-align:center;min-width:120px;max-width:160px;position:relative;transition:all .3s}
+.flow-node:hover{box-shadow:var(--sh-md);transform:scale(1.03)}
+.flow-node .node-icon{font-size:22px;margin-bottom:4px}
+.flow-node .node-label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.flow-node .node-name{font-size:12px;font-weight:600;line-height:1.3}
+.flow-node.critical{border-color:var(--critical);background:var(--critical-bg)}
+.flow-node.critical .node-label{color:var(--critical)}
+.flow-node.high{border-color:var(--high);background:var(--high-bg)}
+.flow-node.high .node-label{color:var(--high)}
+.flow-node.medium{border-color:var(--medium);background:var(--medium-bg)}
+.flow-node.medium .node-label{color:var(--medium)}
+.flow-node.standard{border-color:var(--standard);background:var(--standard-bg)}
+.flow-node.standard .node-label{color:var(--standard)}
+.flow-arrow{font-size:18px;color:var(--faint);padding:0 6px;flex-shrink:0}
+.flow-arrow-label{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--muted);text-align:center;display:block;margin-top:-2px}
+
+/* ═══ CHECKLIST CARDS ═══ */
+.checklist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:20px}
+.check-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:var(--sh-sm);transition:all .3s;position:relative;overflow:hidden}
+.check-card:hover{box-shadow:var(--sh-md)}
+.check-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:4px}
+.check-card.critical::before{background:var(--critical)}
+.check-card.high::before{background:var(--high)}
+.check-card.medium::before{background:var(--medium)}
+.check-card.standard::before{background:var(--standard)}
+.check-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.check-title{font-size:13px;font-weight:700;padding-right:8px}
+.check-badge{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+.check-badge.critical{background:var(--critical-bg);color:var(--critical);border:1px solid var(--critical-bdr)}
+.check-badge.high{background:var(--high-bg);color:#92400E;border:1px solid var(--high-bdr)}
+.check-badge.medium{background:var(--medium-bg);color:var(--medium);border:1px solid var(--medium-bdr)}
+.check-badge.standard{background:var(--standard-bg);color:#166534;border:1px solid var(--standard-bdr)}
+.check-desc{font-size:11px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.check-rule{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--faint);margin-bottom:8px;letter-spacing:.03em}
+.check-items{list-style:none}
+.check-items li{font-size:11px;padding:4px 0;display:flex;align-items:flex-start;gap:6px;cursor:pointer;transition:color .2s;user-select:none}
+.check-items li::before{content:'☐';color:var(--faint);flex-shrink:0;font-size:13px;line-height:1.3}
+.check-items li.checked::before{content:'☑';color:var(--standard)}
+.check-items li.checked{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--faint)}
+
+/* ═══ THE 2026 UPDATE SECTION ═══ */
+.update-section{margin-bottom:40px}
+.update-banner{background:linear-gradient(135deg,#0F172A 0%,#1E293B 100%);color:#fff;border-radius:var(--r);padding:24px;margin-bottom:20px;position:relative;overflow:hidden}
+.update-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(14,165,233,.15) 0%,transparent 70%);border-radius:50%}
+.update-banner .ub-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.15em;color:var(--high);text-transform:uppercase;margin-bottom:8px}
+.update-banner h3{font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:700;margin-bottom:8px}
+.update-banner p{font-size:12px;color:#94A3B8;line-height:1.55;max-width:600px}
+.update-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.update-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:var(--sh-sm)}
+.update-card .uc-icon{font-size:20px;margin-bottom:6px}
+.update-card .uc-label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;color:var(--critical);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.update-card .uc-title{font-size:13px;font-weight:700;margin-bottom:4px}
+.update-card .uc-old{font-size:11px;color:var(--muted);margin-bottom:2px}
+.update-card .uc-old span{text-decoration:line-through;color:var(--faint)}
+.update-card .uc-new{font-size:11px;color:var(--critical);font-weight:600}
+.update-card .uc-new span{font-weight:700}
+.update-card .uc-deadline{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--high);margin-top:6px;letter-spacing:.03em}
+
+/* ═══ RISK METER ═══ */
+.risk-section{margin-bottom:40px}
+.risk-meter-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;box-shadow:var(--sh-sm)}
+.risk-question{font-family:'Source Serif 4',Georgia,serif;font-size:16px;font-weight:700;margin-bottom:16px;text-align:center}
+.risk-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px}
+.risk-opt{border:1.5px solid var(--border);border-radius:var(--rs);padding:12px;cursor:pointer;transition:all .25s;text-align:center}
+.risk-opt:hover{border-color:var(--acc);background:rgba(14,165,233,.03)}
+.risk-opt.selected{border-color:var(--acc);background:rgba(14,165,233,.06);box-shadow:0 0 0 1px var(--acc)}
+.risk-opt .ro-icon{font-size:24px;margin-bottom:4px}
+.risk-opt .ro-name{font-size:12px;font-weight:600}
+.risk-opt .ro-desc{font-size:10px;color:var(--muted);margin-top:2px}
+.risk-result{display:none;border-top:1px solid var(--border-lt);padding-top:20px}
+.risk-result.visible{display:block;animation:fadeSlide .4s ease}
+.risk-gauge{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.risk-gauge-bar{flex:1;height:12px;background:var(--border-lt);border-radius:6px;overflow:hidden;position:relative}
+.risk-gauge-fill{height:100%;border-radius:6px;transition:width .6s ease,background .4s}
+.risk-gauge-label{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;min-width:80px;text-align:right}
+.risk-requirements{list-style:none}
+.risk-requirements li{font-size:12px;padding:6px 0;border-bottom:1px solid var(--border-lt);display:flex;gap:8px;align-items:flex-start}
+.risk-requirements li:last-child{border-bottom:none}
+.risk-requirements .rr-level{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;flex-shrink:0;margin-top:1px}
+.rr-level.critical{background:var(--critical-bg);color:var(--critical)}
+.rr-level.high{background:var(--high-bg);color:#92400E}
+.rr-level.medium{background:var(--medium-bg);color:var(--medium)}
+.rr-level.standard{background:var(--standard-bg);color:#166534}
+
+/* ═══ VENDOR EVALUATOR ═══ */
+.vendor-section{margin-bottom:40px}
+.vendor-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--sh-sm);margin-bottom:16px}
+.vf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.vf-field label{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.vf-field select,.vf-field input{width:100%;font-family:'DM Sans',sans-serif;font-size:12px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--rx);background:var(--surface);color:var(--txt);transition:border-color .2s}
+.vf-field select:focus,.vf-field input:focus{outline:none;border-color:var(--acc)}
+.vf-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;padding:9px 24px;border:none;border-radius:20px;cursor:pointer;background:var(--acc);color:#fff;transition:all .25s;margin-top:6px}
+.vf-btn:hover{background:var(--acc-dk);box-shadow:0 2px 8px rgba(14,165,233,.25)}
+.vendor-result{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:var(--sh-sm)}
+.vendor-result.visible{display:block;animation:fadeSlide .4s ease}
+.vr-score{text-align:center;margin-bottom:16px}
+.vr-score-num{font-family:'Source Serif 4',Georgia,serif;font-size:48px;font-weight:700;line-height:1}
+.vr-score-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+.vr-breakdown{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.vr-item{padding:10px;border:1px solid var(--border-lt);border-radius:var(--rx)}
+.vr-item-name{font-size:11px;font-weight:600;margin-bottom:4px}
+.vr-item-bar{height:6px;background:var(--border-lt);border-radius:3px;overflow:hidden;margin-bottom:3px}
+.vr-item-fill{height:100%;border-radius:3px;transition:width .5s ease}
+.vr-item-note{font-size:10px;color:var(--muted)}
+
+/* ═══ GLOSSARY ═══ */
+.glossary-section{margin-bottom:40px}
+.glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.gloss-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--rs);padding:14px;box-shadow:var(--sh-sm);cursor:pointer;transition:all .25s}
+.gloss-card:hover{box-shadow:var(--sh-md)}
+.gloss-term{font-family:'Source Serif 4',Georgia,serif;font-size:14px;font-weight:700;margin-bottom:2px;display:flex;justify-content:space-between;align-items:center}
+.gloss-term .expand{font-size:14px;color:var(--faint);transition:transform .25s}
+.gloss-card.open .gloss-term .expand{transform:rotate(180deg)}
+.gloss-abbr{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--acc);margin-bottom:4px;letter-spacing:.05em}
+.gloss-short{font-size:11px;color:var(--muted)}
+.gloss-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border-lt);font-size:11px;color:var(--txt);line-height:1.6}
+.gloss-card.open .gloss-detail{display:block;animation:fadeSlide .3s ease}
+.gloss-analogy{background:var(--info-bg);border:1px solid var(--info-bdr);border-radius:var(--rx);padding:8px 10px;margin-top:8px;font-size:11px;color:var(--info-txt);line-height:1.5}
+.gloss-analogy strong{font-weight:700}
+
+/* ═══ FOOTER ═══ */
+.footer{text-align:center;padding:24px 0;border-top:1px solid var(--border)}
+.footer p{font-size:11px;color:var(--muted)}
+.footer a{color:var(--acc);text-decoration:none}
+.footer .disclaimer{font-size:10px;color:var(--faint);margin-top:8px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.5}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:640px){
+.vf-row{grid-template-columns:1fr}
+.flow-container{flex-direction:column}
+.flow-arrow{transform:rotate(90deg)}
+.legend{gap:12px}
+.risk-options{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="header">
+<div class="header-tag">Take Back Your Practice × HIPAA Education</div>
+<h1><span class="shield">🛡️</span> HIPAA Security Navigator</h1>
+<p class="subtitle">An interactive guide to understanding <strong>HIPAA rules</strong>, evaluating the security of any <strong>app, medical procedure, or clinical process</strong>, and knowing what level of attention each component demands.</p>
+<div class="updated">Last Updated: February 2026 · Includes Proposed 2026 Security Rule Changes</div>
+</header>
+
+<!-- ═══════════ SECURITY ATTENTION LEGEND ═══════════ -->
+<div class="legend">
+<div class="legend-item"><div class="legend-dot critical"></div><span class="legend-label">🔴 Critical — Breach = Fines + Harm</span></div>
+<div class="legend-item"><div class="legend-dot high"></div><span class="legend-label">🟡 High — Must Address Before Launch</span></div>
+<div class="legend-item"><div class="legend-dot medium"></div><span class="legend-label">🟣 Medium — Important, Plan for It</span></div>
+<div class="legend-item"><div class="legend-dot standard"></div><span class="legend-label">🟢 Standard — Good Practice, Maintain</span></div>
+</div>
+
+<!-- ═══════════ VIEW TABS ═══════════ -->
+<div class="view-tabs">
+<button class="view-tab active" onclick="showView('pillars')">🏛️ HIPAA Pillars</button>
+<button class="view-tab" onclick="showView('scenarios')">🔍 Data Flow Scenarios</button>
+<button class="view-tab" onclick="showView('checklist')">✅ Security Checklist</button>
+<button class="view-tab" onclick="showView('risk')">📊 Risk Analyzer</button>
+<button class="view-tab" onclick="showView('vendor')">🏢 Vendor Evaluator</button>
+<button class="view-tab" onclick="showView('updates')">🔔 2026 Changes</button>
+<button class="view-tab" onclick="showView('glossary')">📖 Glossary</button>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- VIEW 1: HIPAA PILLARS                                   -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="view-pillars" class="view-panel">
+<div class="pillars-section">
+<div class="section-title">The Five Pillars of HIPAA</div>
+<div class="section-desc">Think of HIPAA like the walls of your clinic — each pillar holds up a different part of the structure. Remove any one, and the whole thing is at risk.</div>
+<div class="pillars-grid" id="pillarsGrid"></div>
+</div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- VIEW 2: DATA FLOW SCENARIOS                             -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="view-scenarios" class="view-panel" style="display:none">
+<div class="analyzer-section">
+<div class="section-title">Where Does Patient Data Actually Go?</div>
+<div class="section-desc">Select a scenario to see exactly where PHI travels, what security each step needs, and where the risks hide.</div>
+<div class="analyzer-intro">
+<div class="ai-icon">💡</div>
+<p><strong>Why this matters:</strong> Most HIPAA violations don't happen because someone hacked a server. They happen because data moved through a step nobody thought about — a free dictation app, an unencrypted email, a screenshot on a personal phone. These diagrams show you every step to watch.</p>
+</div>
+<div class="scenario-tabs" id="scenarioTabs"></div>
+<div id="scenarioPanels"></div>
+</div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- VIEW 3: SECURITY CHECKLIST                              -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="view-checklist" class="view-panel" style="display:none">
+<div class="section-title">HIPAA Security Checklist</div>
+<div class="section-desc">Click any item to mark it complete. Use this to evaluate any AI tool, app, or process your clinic touches. Items are ranked by security attention level.</div>
+<div class="checklist-grid" id="checklistGrid"></div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- VIEW 4: RISK ANALYZER                                   -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="view-risk" class="view-panel" style="display:none">
+<div class="risk-section">
+<div class="section-title">What Am I Evaluating?</div>
+<div class="section-desc">Select a type of tool, procedure, or process, and we'll show you exactly which HIPAA requirements apply and at what attention level.</div>
+<div class="risk-meter-wrap">
+<div class="risk-question">What are you evaluating for HIPAA compliance?</div>
+<div class="risk-options" id="riskOptions"></div>
+<div class="risk-result" id="riskResult">
+<div class="risk-gauge"><div class="risk-gauge-bar"><div class="risk-gauge-fill" id="riskGaugeFill"></div></div><div class="risk-gauge-label" id="riskGaugeLabel"></div></div>
+<ul class="risk-requirements" id="riskRequirements"></ul>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- VIEW 5: VENDOR EVALUATOR                                -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="view-vendor" class="view-panel" style="display:none">
+<div class="vendor-section">
+<div class="section-title">AI Vendor HIPAA Evaluation</div>
+<div class="section-desc">Answer these questions about any AI tool or vendor to get a compliance readiness score. This is the checklist your legal team will want to see.</div>
+<div class="vendor-form" id="vendorForm"></div>
+<div class="vendor-result" id="vendorResult">
+<div class="vr-score"><div class="vr-score-num" id="vrScoreNum">—</div><div class="vr-score-label">Compliance Readiness Score</div></div>
+<div class="vr-breakdown" id="vrBreakdown"></div>
+</div>
+</div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- VIEW 6: 2026 CHANGES                                    -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="view-updates" class="view-panel" style="display:none">
+<div class="update-section">
+<div class="update-banner">
+<div class="ub-tag">⚠️ Proposed Rule — Expected Final May 2026</div>
+<h3>The Biggest HIPAA Security Overhaul Since 2013</h3>
+<p>The proposed 2026 Security Rule eliminates the distinction between "required" and "addressable" safeguards. Everything becomes mandatory. Think of it like building codes — you used to be able to explain why you didn't install sprinklers. Now every building needs them, no exceptions.</p>
+</div>
+<div class="update-grid" id="updateGrid"></div>
+</div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!-- VIEW 7: GLOSSARY                                        -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="view-glossary" class="view-panel" style="display:none">
+<div class="glossary-section">
+<div class="section-title">HIPAA Jargon Decoder</div>
+<div class="section-desc">Every term explained in plain English with a real-world analogy. Click any card to expand.</div>
+<div class="glossary-grid" id="glossaryGrid"></div>
+</div>
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer">
+<p>Built for the <a href="#">AI for Physical Therapy</a> course by Larry Meyer &amp; Josh Gray</p>
+<div class="disclaimer">This tool is for educational purposes only and does not constitute legal advice. HIPAA compliance requirements are complex and fact-specific. Always consult qualified legal counsel for compliance decisions specific to your practice. Proposed 2026 rule changes are based on the NPRM published January 6, 2025 and may change before finalization.</div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ═════════════════════════════════════════
+// DATA: HIPAA PILLARS
+// ═════════════════════════════════════════
+const PILLARS = [
+{id:'privacy',icon:'🔒',name:'Privacy Rule',year:'Effective 2003',color:'critical',
+desc:'Controls WHO can see patient information and WHEN it can be shared. This is the "need-to-know" rule.',
+reqs:['Patients have the right to access their own records','Minimum Necessary: share only what\'s needed for the task','Notice of Privacy Practices (NPP) must be provided','Patient authorization required for most non-treatment disclosures','Covers all forms of PHI — paper, electronic, and verbal']},
+{id:'security',icon:'🔐',name:'Security Rule',year:'Effective 2005 · Major Update Proposed 2026',color:'high',
+desc:'The technical backbone — HOW you protect electronic PHI (ePHI). Covers the locks on your digital doors.',
+reqs:['Administrative safeguards: risk assessments, policies, training','Physical safeguards: facility access, workstation security, device controls','Technical safeguards: encryption, access controls, audit logs, MFA','All safeguards becoming MANDATORY under 2026 proposal (no more "addressable")','72-hour incident restoration requirement proposed']},
+{id:'breach',icon:'🚨',name:'Breach Notification Rule',year:'Effective 2009',color:'medium',
+desc:'What happens WHEN (not if) something goes wrong. Your fire alarm and evacuation plan for data incidents.',
+reqs:['Notify affected individuals within 60 days of discovery','Notify HHS for breaches affecting 500+ people immediately','Breaches under 500 people: annual log submitted to HHS','Business associates must notify covered entities within 24 hours (proposed 2026)','Notification must include: what happened, what data was involved, steps to mitigate']},
+{id:'enforcement',icon:'⚖️',name:'Enforcement Rule',year:'Updated Ongoing',color:'acc',
+desc:'The consequences. OCR investigates complaints, conducts audits, and issues fines. These have real teeth.',
+reqs:['Fines range from $141 to $2.13M per violation category per year','Criminal penalties possible for knowing misuse of PHI','OCR audits resumed in 2025 — 50 entities selected','Safe Harbor: recognized security frameworks can reduce penalties','Phase 3 compliance audits now focus on risk analysis & risk management']},
+{id:'omnibus',icon:'📋',name:'Omnibus Rule + BAAs',year:'2013 Omnibus Final Rule',color:'standard',
+desc:'The rule that extended HIPAA to every vendor who touches patient data. Your AI scribe vendor? They\'re covered.',
+reqs:['Business Associates are directly liable for HIPAA compliance','BAAs required before ANY vendor can access PHI','Subcontractors of BAs must also comply (chain of responsibility)','Marketing and fundraising require explicit patient authorization','Genetic information explicitly protected under HIPAA']}
+];
+
+// ═════════════════════════════════════════
+// DATA: SCENARIOS
+// ═════════════════════════════════════════
+const SCENARIOS = [
+{id:'ai-scribe',name:'🎙️ AI Scribe Visit',title:'AI Ambient Scribe During a PT Visit',subtitle:'Patient encounter → AI transcription → SOAP note → EMR',
+nodes:[
+{icon:'🧑‍⚕️',label:'CRITICAL',level:'critical',name:'Patient Encounter',detail:'Verbal PHI in room. Consent required. Other patients must not overhear.'},
+{icon:'🎤',label:'CRITICAL',level:'critical',name:'Audio Capture',detail:'Microphone records conversation. Data must be encrypted immediately. No local storage on unsecured device.'},
+{icon:'☁️',label:'CRITICAL',level:'critical',name:'Cloud Processing',detail:'Audio transmitted via TLS 1.2+. Processed in HIPAA-compliant environment. BAA must cover this step.'},
+{icon:'🤖',label:'HIGH',level:'high',name:'AI Transcription',detail:'PHI converted to text. Model must not train on PHI. Data retention policy must be defined.'},
+{icon:'📝',label:'MEDIUM',level:'medium',name:'SOAP Note Draft',detail:'AI generates structured note. Clinician reviews for accuracy. PHI contained in structured format.'},
+{icon:'🏥',label:'STANDARD',level:'standard',name:'EMR Integration',detail:'Note pushed or copied to EMR. Access controls apply. Audit trail begins in EMR system.'}
+]},
+{id:'telehealth',name:'💻 Telehealth Session',title:'Telehealth Video Visit with AI Documentation',subtitle:'Video call → screen sharing → AI notes → patient portal',
+nodes:[
+{icon:'📹',label:'CRITICAL',level:'critical',name:'Video Platform',detail:'Must be HIPAA-compliant (not consumer Zoom/FaceTime). BAA required. End-to-end encryption.'},
+{icon:'🖥️',label:'HIGH',level:'high',name:'Screen Sharing',detail:'Risk of exposing other patient data on screen. Use dedicated telehealth workspace.'},
+{icon:'🤖',label:'CRITICAL',level:'critical',name:'AI Note Capture',detail:'If AI listens to video call, same rules as ambient scribe apply. Patient must consent.'},
+{icon:'📋',label:'MEDIUM',level:'medium',name:'Visit Summary',detail:'Note generated and reviewed. Telehealth-specific documentation requirements apply.'},
+{icon:'📱',label:'HIGH',level:'high',name:'Patient Portal',detail:'After-visit summary shared electronically. Portal must have MFA, encryption, access logging.'}
+]},
+{id:'email-referral',name:'📧 Email Referral',title:'Sending a Patient Referral via Email',subtitle:'Clinic → email system → receiving provider',
+nodes:[
+{icon:'🧑‍⚕️',label:'STANDARD',level:'standard',name:'Clinician Composes',detail:'Referral drafted with minimum necessary information. Only what the receiving provider needs.'},
+{icon:'📧',label:'CRITICAL',level:'critical',name:'Email Transmission',detail:'Standard email is NOT HIPAA-compliant. Must use encrypted email or secure messaging. TLS alone is insufficient.'},
+{icon:'🔐',label:'HIGH',level:'high',name:'Encryption Layer',detail:'AES-256 encryption required. Recipient must authenticate to view. No PHI in subject lines.'},
+{icon:'🏥',label:'MEDIUM',level:'medium',name:'Receiving Provider',detail:'Their system must also be HIPAA-compliant. You\'re responsible for confirming secure receipt.'}
+]},
+{id:'billing',name:'💰 Billing & Claims',title:'Patient Billing and Insurance Claims Processing',subtitle:'Visit → coding → clearinghouse → payer → patient statement',
+nodes:[
+{icon:'📝',label:'STANDARD',level:'standard',name:'Visit Documentation',detail:'CPT/ICD-10 codes assigned. Diagnosis and procedure info is PHI.'},
+{icon:'💻',label:'HIGH',level:'high',name:'Billing Software',detail:'Must be HIPAA-compliant. Role-based access. Staff sees only what they need (minimum necessary).'},
+{icon:'🔄',label:'HIGH',level:'high',name:'Clearinghouse',detail:'Electronic claims transmission. BAA required. Must use HIPAA-standard EDI transactions (X12 837).'},
+{icon:'🏦',label:'MEDIUM',level:'medium',name:'Insurance Payer',detail:'Payer is a covered entity. They handle PHI under their own HIPAA obligations.'},
+{icon:'📬',label:'MEDIUM',level:'medium',name:'Patient Statement',detail:'Mailed/emailed to patient. Envelope must not reveal PHI. Electronic delivery must be encrypted.'}
+]},
+{id:'mobile-app',name:'📱 Mobile HEP App',title:'Home Exercise Program via Mobile App',subtitle:'Clinician assigns → patient app → progress tracking → clinic review',
+nodes:[
+{icon:'🧑‍⚕️',label:'STANDARD',level:'standard',name:'Clinician Assigns',detail:'HEP created in clinic system. Exercise selection may not be PHI; patient identity IS.'},
+{icon:'📲',label:'HIGH',level:'high',name:'App Transmission',detail:'Push notification or app sync. Data encrypted in transit. App must have BAA if storing PHI.'},
+{icon:'📱',label:'HIGH',level:'high',name:'Patient Device',detail:'App stores exercises and potentially health data on personal device. App-level encryption required.'},
+{icon:'📊',label:'MEDIUM',level:'medium',name:'Progress Tracking',detail:'Patient logs adherence, pain scores. This IS PHI. Must be transmitted securely back to clinic.'},
+{icon:'🏥',label:'STANDARD',level:'standard',name:'Clinic Dashboard',detail:'Progress data reviewed in EMR or dashboard. Standard access controls apply.'}
+]}
+];
+
+// ═════════════════════════════════════════
+// DATA: CHECKLIST
+// ═════════════════════════════════════════
+const CHECKLIST = [
+{title:'Business Associate Agreement (BAA)',level:'critical',rule:'45 CFR § 164.502(e)',
+desc:'Every vendor who touches PHI must sign a BAA BEFORE they access any data. No BAA = no access, period.',
+items:['BAA signed and dated by both parties','BAA specifies permitted uses and disclosures of PHI','BAA includes breach notification requirements (within 24 hrs proposed)','BAA covers subcontractors and downstream vendors','BAA is reviewed and updated annually']},
+{title:'Data Encryption',level:'critical',rule:'45 CFR § 164.312(a)(2)(iv) & (e)(2)(ii)',
+desc:'PHI must be unreadable to anyone who shouldn\'t see it — both when stored and when moving between systems.',
+items:['ePHI encrypted at rest (AES-256 or equivalent)','ePHI encrypted in transit (TLS 1.2 or higher)','Encryption keys managed securely and rotated','Backup data is also encrypted','Mobile devices use full-disk encryption']},
+{title:'Access Controls & Authentication',level:'critical',rule:'45 CFR § 164.312(a)(1) & (d)',
+desc:'Only the right people should see the right data at the right time. Think of it as key cards for every room in your clinic.',
+items:['Unique user IDs for every person accessing PHI','Multi-factor authentication (MFA) enabled — MANDATORY under 2026 proposal','Role-based access control (see only what your role requires)','Automatic session timeout after inactivity','Emergency access procedures documented']},
+{title:'Audit Logging & Monitoring',level:'high',rule:'45 CFR § 164.312(b)',
+desc:'Every time someone looks at, changes, or shares PHI, there must be a record. Your security camera for data.',
+items:['All PHI access attempts logged (successful and failed)','Logs include who, what, when, and from where','Logs retained for minimum 6 years','Regular log reviews (automated alerts for anomalies)','Logs are tamper-proof and backed up']},
+{title:'Risk Analysis & Management',level:'high',rule:'45 CFR § 164.308(a)(1)(ii)(A) & (B)',
+desc:'You can\'t protect what you haven\'t assessed. This is your annual security physical for the clinic.',
+items:['Comprehensive risk analysis conducted annually','All systems handling ePHI inventoried (asset inventory — mandatory 2026)','Network map maintained and updated annually (mandatory 2026)','Identified risks have documented mitigation plans','Risk assessment covers all three safeguard categories']},
+{title:'Workforce Training',level:'high',rule:'45 CFR § 164.308(a)(5)',
+desc:'Your security is only as strong as your least-trained staff member. Everyone who touches PHI needs training.',
+items:['All workforce members trained on HIPAA at hire','Annual refresher training documented','Training covers AI-specific risks (if using AI tools)','Sanctions policy for violations communicated','Training includes real-world scenarios (phishing, social engineering)']},
+{title:'Patient Rights & Consent',level:'medium',rule:'45 CFR § 164.524-528',
+desc:'Patients own their data. They have the right to see it, get copies, request corrections, and know who accessed it.',
+items:['Process for patients to request their records (within 30 days)','Patients can request amendments to their PHI','Accounting of disclosures available upon request','AI-specific consent obtained if ambient recording is used','Notice of Privacy Practices current and accessible']},
+{title:'Incident Response Plan',level:'medium',rule:'45 CFR § 164.308(a)(6)',
+desc:'When (not if) something goes wrong, you need a plan that everyone knows by heart — not scrambling in a crisis.',
+items:['Written incident response plan documented','Contact list for breach response team','Process for determining if breach notification is required','72-hour system restoration capability (proposed 2026 requirement)','Post-incident review and remediation process']},
+{title:'Physical Safeguards',level:'medium',rule:'45 CFR § 164.310',
+desc:'The physical locks on the doors matter too — server rooms, workstations, even where you position your monitors.',
+items:['Facility access controls (locks, badges, visitor logs)','Workstation positioned to prevent unauthorized viewing','Device and media disposal procedures (wipe before disposal)','Removable media controls (USB drives, external storage)','Workstation use policy documented']},
+{title:'Business Continuity & Backups',level:'standard',rule:'45 CFR § 164.308(a)(7)',
+desc:'If your system goes down — ransomware, flood, power outage — you need to get PHI systems back up fast.',
+items:['Data backup plan with regular automated backups','Disaster recovery plan documented and tested','Backups stored in separate, secure location','Recovery time objectives defined (72-hr proposed 2026)','Annual contingency plan testing']}
+];
+
+// ═════════════════════════════════════════
+// DATA: RISK ANALYZER
+// ═════════════════════════════════════════
+const RISK_CATEGORIES = [
+{id:'ai-scribe',icon:'🎙️',name:'AI Scribe / Documentation Tool',desc:'Ambient listening, transcription, note generation',
+riskLevel:95,riskLabel:'CRITICAL',riskColor:'var(--critical)',
+reqs:[
+{level:'critical',text:'Signed BAA required before ANY patient data is processed'},
+{level:'critical',text:'Audio/text encrypted in transit (TLS 1.2+) and at rest (AES-256)'},
+{level:'critical',text:'Vendor confirms PHI is NOT used to train AI models'},
+{level:'critical',text:'Patient consent and disclosure for ambient recording'},
+{level:'high',text:'Multi-factor authentication for clinician accounts'},
+{level:'high',text:'Data retention and deletion policies clearly defined'},
+{level:'high',text:'Audit logs for all note access and modifications'},
+{level:'medium',text:'Vendor has SOC-2 Type II or HITRUST certification'},
+{level:'medium',text:'Incident response plan covers AI-specific scenarios'},
+{level:'standard',text:'Staff trained on proper AI tool usage and PHI handling'}
+]},
+{id:'emr',icon:'🏥',name:'EMR / EHR System',desc:'Electronic medical records, patient charts',
+riskLevel:90,riskLabel:'CRITICAL',riskColor:'var(--critical)',
+reqs:[
+{level:'critical',text:'BAA signed with EMR vendor'},
+{level:'critical',text:'Role-based access control configured per staff role'},
+{level:'critical',text:'ePHI encrypted at rest and in transit'},
+{level:'critical',text:'MFA enabled for all user accounts'},
+{level:'high',text:'Automatic session timeout configured'},
+{level:'high',text:'Audit trail logging all access and changes'},
+{level:'high',text:'Regular access reviews (quarterly minimum)'},
+{level:'medium',text:'Integration points secured (APIs, HL7/FHIR)'},
+{level:'standard',text:'Backup and disaster recovery procedures tested'}
+]},
+{id:'telehealth',icon:'💻',name:'Telehealth Platform',desc:'Video visits, virtual consultations',
+riskLevel:80,riskLabel:'HIGH',riskColor:'var(--high)',
+reqs:[
+{level:'critical',text:'BAA with video platform vendor'},
+{level:'critical',text:'End-to-end encryption for video and audio'},
+{level:'high',text:'Patient identity verified before session'},
+{level:'high',text:'Recording storage (if any) encrypted and access-controlled'},
+{level:'high',text:'Consumer platforms prohibited (standard Zoom, FaceTime, Skype)'},
+{level:'medium',text:'Waiting room feature to prevent unauthorized entry'},
+{level:'medium',text:'Screen sharing safeguards to prevent PHI exposure'},
+{level:'standard',text:'Patient technical support documented'}
+]},
+{id:'mobile-app',icon:'📱',name:'Mobile Health App',desc:'HEP apps, patient engagement, wearables',
+riskLevel:70,riskLabel:'HIGH',riskColor:'var(--high)',
+reqs:[
+{level:'critical',text:'BAA if app stores, processes, or transmits PHI'},
+{level:'high',text:'App data encrypted on device and in transit'},
+{level:'high',text:'Authentication required to access PHI within app'},
+{level:'high',text:'Determine if data qualifies as PHI (patient ID + health data = PHI)'},
+{level:'medium',text:'App permissions reviewed (camera, microphone, contacts)'},
+{level:'medium',text:'Data sharing settings understood and configured'},
+{level:'standard',text:'Patient education on securing their personal device'}
+]},
+{id:'email',icon:'📧',name:'Email Communication',desc:'Patient emails, referrals, lab results',
+riskLevel:75,riskLabel:'HIGH',riskColor:'var(--high)',
+reqs:[
+{level:'critical',text:'Encrypted email solution for any message containing PHI'},
+{level:'critical',text:'No PHI in email subject lines EVER'},
+{level:'high',text:'Patient consent documented for email communication'},
+{level:'high',text:'Secure portal preferred over direct email'},
+{level:'medium',text:'Auto-complete disabled to prevent misdirected emails'},
+{level:'medium',text:'Email retention and deletion policies defined'},
+{level:'standard',text:'Staff trained on email PHI policies'}
+]},
+{id:'billing',icon:'💰',name:'Billing & Claims',desc:'Insurance claims, patient invoicing, coding',
+riskLevel:65,riskLabel:'MEDIUM',riskColor:'var(--medium)',
+reqs:[
+{level:'critical',text:'BAA with billing software vendor and clearinghouse'},
+{level:'high',text:'Role-based access — billing staff sees only billing-relevant PHI'},
+{level:'high',text:'Claims transmitted via HIPAA-standard EDI (X12 837/835)'},
+{level:'medium',text:'Patient statements don\'t expose diagnosis on envelope'},
+{level:'medium',text:'EOBs and statements use minimum necessary information'},
+{level:'standard',text:'Billing records retained per HIPAA retention requirements'}
+]},
+{id:'paper',icon:'📄',name:'Paper Records & Fax',desc:'Physical charts, fax transmissions, printed documents',
+riskLevel:55,riskLabel:'MEDIUM',riskColor:'var(--medium)',
+reqs:[
+{level:'high',text:'Paper records stored in locked cabinets with restricted access'},
+{level:'high',text:'Fax machines in secure areas — verify fax number before sending'},
+{level:'medium',text:'Cover sheets with confidentiality notice on all faxes'},
+{level:'medium',text:'Document destruction via cross-cut shredding or certified service'},
+{level:'medium',text:'Fax-to-email solutions must be encrypted and covered by BAA'},
+{level:'standard',text:'Clean desk policy — no PHI visible on unattended desks'}
+]},
+{id:'social-media',icon:'📸',name:'Social Media & Marketing',desc:'Patient testimonials, clinic photos, social posts',
+riskLevel:60,riskLabel:'MEDIUM',riskColor:'var(--medium)',
+reqs:[
+{level:'critical',text:'Written HIPAA authorization for EACH patient appearing in any content'},
+{level:'critical',text:'Authorization is separate from general treatment consent'},
+{level:'high',text:'Background of photos/videos checked for visible PHI (charts, screens)'},
+{level:'high',text:'Staff trained: never post anything that could identify a patient without authorization'},
+{level:'medium',text:'Patient reviews/testimonials require authorization if they reveal treatment details'},
+{level:'standard',text:'Social media policy documented and staff-acknowledged'}
+]}
+];
+
+// ═════════════════════════════════════════
+// DATA: VENDOR EVALUATOR QUESTIONS
+// ═════════════════════════════════════════
+const VENDOR_QUESTIONS = [
+{id:'baa',label:'Business Associate Agreement',question:'Will the vendor sign a BAA?',
+options:[{val:3,text:'Yes — BAA signed and on file'},{val:1,text:'They offer one but not signed yet'},{val:0,text:'No BAA available'}],weight:3},
+{id:'encrypt',label:'Encryption',question:'Is data encrypted at rest AND in transit?',
+options:[{val:3,text:'Yes — both at rest and in transit'},{val:2,text:'In transit only'},{val:0,text:'No / Don\'t know'}],weight:3},
+{id:'mfa',label:'Multi-Factor Authentication',question:'Does the platform support MFA?',
+options:[{val:3,text:'Yes — MFA required for all users'},{val:2,text:'Optional MFA available'},{val:0,text:'No MFA'}],weight:2},
+{id:'audit',label:'Audit Logging',question:'Does the system log all PHI access?',
+options:[{val:3,text:'Yes — comprehensive audit logs'},{val:1,text:'Basic logging only'},{val:0,text:'No audit logging'}],weight:2},
+{id:'training',label:'AI Training Data',question:'Does the AI use patient data to train models?',
+options:[{val:3,text:'No — PHI never used for training'},{val:1,text:'Anonymized data may be used'},{val:0,text:'Yes / Not disclosed'}],weight:3},
+{id:'cert',label:'Security Certifications',question:'What certifications does the vendor hold?',
+options:[{val:3,text:'SOC-2 Type II + HITRUST'},{val:2,text:'SOC-2 Type II only'},{val:1,text:'Self-assessed / none'}],weight:1.5},
+{id:'breach',label:'Breach Notification',question:'Breach notification procedure defined?',
+options:[{val:3,text:'Yes — within 24 hours as required'},{val:2,text:'Within 60 days'},{val:0,text:'No defined process'}],weight:2},
+{id:'retention',label:'Data Retention & Deletion',question:'Can you control data retention and request deletion?',
+options:[{val:3,text:'Yes — full control with documented process'},{val:1,text:'Vendor controls retention'},{val:0,text:'Data retained indefinitely / unclear'}],weight:1.5}
+];
+
+// ═════════════════════════════════════════
+// DATA: 2026 CHANGES
+// ═════════════════════════════════════════
+const UPDATES_2026 = [
+{icon:'🚫',label:'GAME CHANGER',title:'No More "Addressable" Safeguards',
+old:'Some safeguards were <span>"addressable"</span> — you could explain why you didn\'t implement them.',
+nw:'ALL safeguards are now <span>MANDATORY</span> with limited, specific exceptions.',
+deadline:'Expected effective: Late 2026 / Early 2027'},
+{icon:'🔑',label:'NOW REQUIRED',title:'Mandatory Multi-Factor Authentication',
+old:'MFA was <span>recommended</span> but not explicitly required.',
+nw:'MFA <span>required for ALL systems</span> accessing ePHI — not just remote access.',
+deadline:'180 days after final rule publication'},
+{icon:'🔒',label:'NOW REQUIRED',title:'Encryption at Rest — No Exceptions',
+old:'Encryption at rest was <span>"addressable"</span> — could document why it wasn\'t feasible.',
+nw:'Encryption at rest is <span>mandatory</span>. AES-256 or NIST-approved equivalent.',
+deadline:'180 days after final rule publication'},
+{icon:'📋',label:'NEW REQUIREMENT',title:'Technology Asset Inventory & Network Map',
+old:'Asset inventories were <span>best practice</span> but not required.',
+nw:'Must maintain <span>annually updated inventory</span> of ALL systems, software, and devices touching ePHI.',
+deadline:'Updated annually + within 72 hours of changes'},
+{icon:'🔍',label:'NEW REQUIREMENT',title:'Biannual Vulnerability Scans + Annual Pen Tests',
+old:'Vulnerability assessments were <span>part of risk analysis</span> but frequency wasn\'t specified.',
+nw:'<span>Vulnerability scans every 6 months</span>. <span>Penetration testing annually</span>.',
+deadline:'Ongoing after compliance date'},
+{icon:'⏱️',label:'TIGHTER TIMELINE',title:'72-Hour System Restoration',
+old:'Contingency plans required but <span>no specific recovery timeline</span>.',
+nw:'Must restore critical ePHI systems <span>within 72 hours</span> of an incident.',
+deadline:'180 days after final rule publication'},
+{icon:'🤝',label:'TIGHTER RULES',title:'Business Associate Verification',
+old:'BAs <span>self-certified</span> their HIPAA compliance in BAA.',
+nw:'Covered entities must <span>verify BA compliance</span>. BAs must confirm safeguards + notify within <span>24 hours</span> of contingency plan activation.',
+deadline:'180 days after final rule publication'},
+{icon:'🧹',label:'NEW REQUIREMENT',title:'Remove Unnecessary Software & Ports',
+old:'Not specifically addressed in the Security Rule.',
+nw:'Must <span>actively remove unused software</span> and <span>disable unused network ports</span> to reduce attack surface.',
+deadline:'180 days after final rule publication'}
+];
+
+// ═════════════════════════════════════════
+// DATA: GLOSSARY
+// ═════════════════════════════════════════
+const GLOSSARY = [
+{term:'Protected Health Information',abbr:'PHI',short:'Any information that identifies a patient AND relates to their health, treatment, or payment.',
+detail:'PHI includes names, dates, phone numbers, email addresses, SSNs, medical record numbers, and any other identifier combined with health information. It exists in any form — written, spoken, or electronic.',
+analogy:'Think of PHI like your clinic\'s patient files. The file itself (name + diagnosis) is PHI. The diagnosis alone, without any way to identify who it belongs to, is not.'},
+{term:'Electronic PHI',abbr:'ePHI',short:'PHI that is created, stored, transmitted, or received electronically.',
+detail:'This is the specific type of PHI governed by the Security Rule. Any PHI on a computer, phone, tablet, EMR, cloud server, or transmitted via email/internet is ePHI.',
+analogy:'If PHI is the patient file, ePHI is the digital version — the one in your EMR, on your phone, or in the cloud. Different rules apply because digital files can be copied, shared, and intercepted in ways paper can\'t.'},
+{term:'Business Associate Agreement',abbr:'BAA',short:'A legal contract requiring any vendor who touches PHI to protect it under HIPAA rules.',
+detail:'Any person or organization that creates, receives, maintains, or transmits PHI on behalf of a covered entity is a Business Associate. The BAA defines what they can and cannot do with PHI, requires specific safeguards, and mandates breach notification. No BAA = no access to PHI.',
+analogy:'A BAA is like a lease agreement for your patient data. You\'re letting the vendor "live" with the data temporarily, but the contract spells out exactly what they can do, how they must protect it, and what happens if something goes wrong.'},
+{term:'Covered Entity',abbr:'CE',short:'Healthcare providers, health plans, and clearinghouses — the organizations HIPAA directly regulates.',
+detail:'If you transmit any health information electronically in connection with a HIPAA-covered transaction (like billing), you are a covered entity. Most PT practices are covered entities.',
+analogy:'You\'re the homeowner. HIPAA rules apply directly to you. Your vendors (business associates) are like contractors — they have to follow house rules too, but you\'re ultimately responsible for the property.'},
+{term:'Minimum Necessary Standard',abbr:'MNS',short:'Only access or share the least amount of PHI needed to accomplish the task.',
+detail:'When using or disclosing PHI, you must make reasonable efforts to limit access to the minimum amount necessary. This applies to internal access (role-based permissions), disclosures to other providers, and vendor access.',
+analogy:'It\'s the difference between giving a plumber the key to your whole house versus just letting them into the bathroom. Your billing staff doesn\'t need to see therapy notes, and your therapists don\'t need to see payment details.'},
+{term:'De-identification',abbr:'—',short:'Removing all 18 HIPAA identifiers so data can no longer be linked to a specific person.',
+detail:'HIPAA defines two methods: Safe Harbor (remove all 18 identifiers) and Expert Determination (a statistical expert certifies re-identification risk is very small). De-identified data is NOT PHI and is not subject to HIPAA.',
+analogy:'It\'s like blurring every face in security camera footage and removing all name tags. The footage still shows what happened, but you can\'t tell who the people are.'},
+{term:'Risk Analysis',abbr:'SRA (Security Risk Assessment)',short:'A formal evaluation of threats and vulnerabilities to ePHI in your organization.',
+detail:'Required under the Security Rule and the single most-cited deficiency in HIPAA enforcement actions. Must identify all ePHI, assess threats and vulnerabilities, evaluate current safeguards, determine likelihood and impact of threats, and document risk levels with mitigation plans.',
+analogy:'It\'s your clinic\'s annual physical, but for data security. Just like you\'d check blood pressure and cholesterol, you\'re checking encryption strength, access controls, and training completeness.'},
+{term:'Notice of Privacy Practices',abbr:'NPP',short:'The document you give patients explaining how their PHI will be used and their privacy rights.',
+detail:'Must be provided to every patient at first encounter. Must describe uses and disclosures of PHI, patient rights (access, amendment, restriction), clinic\'s legal duties, and contact information for complaints. Must be updated whenever practices change — deadline for 2026 updates was February 16, 2026.',
+analogy:'It\'s the terms of service for your patient relationship. Just like you agree to terms when downloading an app, patients need to know the rules for how their health information will be handled.'},
+{term:'Breach',abbr:'—',short:'Unauthorized acquisition, access, use, or disclosure of unsecured PHI that compromises its security or privacy.',
+detail:'A breach is assumed whenever unsecured PHI is improperly accessed, unless you can demonstrate a low probability that the PHI was actually compromised (using a 4-factor risk assessment). Encrypted data that is accessed is generally NOT a breach if the encryption key wasn\'t compromised.',
+analogy:'Think of a breach like a break-in. If someone breaks into your clinic but the filing cabinets are locked and nothing was taken, that\'s different from if they walked out with patient files. Encryption is the lock on the cabinet.'},
+{term:'Audit Trail / Audit Log',abbr:'—',short:'An automated record of who accessed what PHI, when, and what they did with it.',
+detail:'Required under the Security Rule\'s technical safeguards. Must capture user identification, timestamp, action taken (view, edit, delete, export), and the specific records accessed. Logs must be retained for at least 6 years.',
+analogy:'It\'s the security camera for your data. Just like cameras record who enters and exits your clinic, audit logs record every time someone opens, edits, or shares a patient record.'}
+];
+
+// ═════════════════════════════════════════
+// RENDER FUNCTIONS
+// ═════════════════════════════════════════
+
+function renderPillars(){
+const g=document.getElementById('pillarsGrid');
+g.innerHTML=PILLARS.map(p=>`
+<div class="pillar-card ${p.id}">
+<div class="pillar-icon">${p.icon}</div>
+<div class="pillar-name">${p.name}</div>
+<div class="pillar-year">${p.year}</div>
+<div class="pillar-desc">${p.desc}</div>
+<div class="pillar-requirements">${p.reqs.map(r=>`<div class="pillar-req">${r}</div>`).join('')}</div>
+</div>`).join('');
+}
+
+function renderScenarios(){
+const tabs=document.getElementById('scenarioTabs');
+const panels=document.getElementById('scenarioPanels');
+tabs.innerHTML=SCENARIOS.map((s,i)=>`<button class="scenario-tab${i===0?' active':''}" onclick="showScenario('${s.id}')">${s.name}</button>`).join('');
+panels.innerHTML=SCENARIOS.map((s,i)=>`
+<div class="scenario-panel${i===0?' active':''}" id="scenario-${s.id}">
+<div class="flow-diagram">
+<div class="flow-title">${s.title}</div>
+<div class="flow-subtitle">${s.subtitle}</div>
+<div class="flow-container">
+${s.nodes.map((n,j)=>`${j>0?'<div class="flow-arrow">→<span class="flow-arrow-label">encrypted</span></div>':''}
+<div class="flow-node ${n.level}">
+<div class="node-icon">${n.icon}</div>
+<div class="node-label">${n.label}</div>
+<div class="node-name">${n.name}</div>
+</div>`).join('')}
+</div>
+</div>
+<div class="checklist-grid">
+${s.nodes.map(n=>`
+<div class="check-card ${n.level}">
+<div class="check-header">
+<div class="check-title">${n.icon} ${n.name}</div>
+<div class="check-badge ${n.level}">${n.label}</div>
+</div>
+<div class="check-desc">${n.detail}</div>
+</div>`).join('')}
+</div>
+</div>`).join('');
+}
+
+function showScenario(id){
+document.querySelectorAll('.scenario-tab').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('.scenario-panel').forEach(p=>{p.classList.remove('active');p.style.display='none'});
+event.target.classList.add('active');
+const panel=document.getElementById('scenario-'+id);
+panel.style.display='block';
+setTimeout(()=>panel.classList.add('active'),10);
+}
+
+function renderChecklist(){
+const g=document.getElementById('checklistGrid');
+const saved=JSON.parse(localStorage.getItem('hipaa_checklist')||'{}');
+g.innerHTML=CHECKLIST.map((c,ci)=>`
+<div class="check-card ${c.level}">
+<div class="check-header">
+<div class="check-title">${c.title}</div>
+<div class="check-badge ${c.level}">${c.level.toUpperCase()}</div>
+</div>
+<div class="check-rule">${c.rule}</div>
+<div class="check-desc">${c.desc}</div>
+<ul class="check-items">
+${c.items.map((item,ii)=>{
+const key=ci+'-'+ii;
+const checked=saved[key]?'checked':'';
+return `<li class="${checked}" onclick="toggleCheck(this,'${key}')">${item}</li>`;
+}).join('')}
+</ul>
+</div>`).join('');
+}
+
+function toggleCheck(el,key){
+el.classList.toggle('checked');
+const saved=JSON.parse(localStorage.getItem('hipaa_checklist')||'{}');
+if(el.classList.contains('checked'))saved[key]=true;
+else delete saved[key];
+localStorage.setItem('hipaa_checklist',JSON.stringify(saved));
+}
+
+function renderRiskAnalyzer(){
+const g=document.getElementById('riskOptions');
+g.innerHTML=RISK_CATEGORIES.map(r=>`
+<div class="risk-opt" onclick="showRiskResult('${r.id}',this)">
+<div class="ro-icon">${r.icon}</div>
+<div class="ro-name">${r.name}</div>
+<div class="ro-desc">${r.desc}</div>
+</div>`).join('');
+}
+
+function showRiskResult(id,el){
+document.querySelectorAll('.risk-opt').forEach(o=>o.classList.remove('selected'));
+el.classList.add('selected');
+const cat=RISK_CATEGORIES.find(r=>r.id===id);
+const fill=document.getElementById('riskGaugeFill');
+const label=document.getElementById('riskGaugeLabel');
+const reqs=document.getElementById('riskRequirements');
+const result=document.getElementById('riskResult');
+fill.style.width=cat.riskLevel+'%';
+fill.style.background=cat.riskColor;
+label.textContent=cat.riskLabel+' · '+cat.riskLevel+'/100';
+label.style.color=cat.riskColor;
+reqs.innerHTML=cat.reqs.map(r=>`<li><span class="rr-level ${r.level}">${r.level.toUpperCase()}</span>${r.text}</li>`).join('');
+result.classList.add('visible');
+}
+
+function renderVendorEvaluator(){
+const form=document.getElementById('vendorForm');
+form.innerHTML=`
+<div style="margin-bottom:14px">
+<div class="vf-field"><label>VENDOR / TOOL NAME</label><input type="text" id="vendorName" placeholder="e.g., Heidi AI, ScribePT, Freed"></div>
+</div>
+${VENDOR_QUESTIONS.map(q=>`
+<div style="margin-bottom:12px">
+<div class="vf-field">
+<label>${q.label}</label>
+<select id="vq-${q.id}">
+<option value="-1">— Select —</option>
+${q.options.map(o=>`<option value="${o.val}">${o.text}</option>`).join('')}
+</select>
+</div>
+</div>`).join('')}
+<button class="vf-btn" onclick="evaluateVendor()">🔍 Evaluate Compliance Readiness</button>`;
+}
+
+function evaluateVendor(){
+const name=document.getElementById('vendorName').value||'This Vendor';
+let totalScore=0,maxScore=0,breakdown=[];
+VENDOR_QUESTIONS.forEach(q=>{
+const val=parseInt(document.getElementById('vq-'+q.id).value);
+const max=3*q.weight;
+maxScore+=max;
+if(val>=0){
+totalScore+=val*q.weight;
+breakdown.push({name:q.label,score:val,max:3,weight:q.weight,pct:Math.round((val/3)*100)});
+}else{
+breakdown.push({name:q.label,score:0,max:3,weight:q.weight,pct:0});
+}
+});
+const pct=Math.round((totalScore/maxScore)*100);
+let color=pct>=80?'var(--standard)':pct>=60?'var(--high)':pct>=40?'var(--medium)':'var(--critical)';
+let verdict=pct>=80?'STRONG — Ready for deployment':pct>=60?'MODERATE — Address gaps before PHI access':pct>=40?'WEAK — Significant compliance risks':'FAIL — Do not use with PHI';
+document.getElementById('vrScoreNum').textContent=pct+'%';
+document.getElementById('vrScoreNum').style.color=color;
+document.getElementById('vrBreakdown').innerHTML=breakdown.map(b=>{
+let c=b.pct>=80?'var(--standard)':b.pct>=50?'var(--high)':'var(--critical)';
+return `<div class="vr-item">
+<div class="vr-item-name">${b.name}</div>
+<div class="vr-item-bar"><div class="vr-item-fill" style="width:${b.pct}%;background:${c}"></div></div>
+<div class="vr-item-note">${b.pct}% · Weight: ${b.weight}x</div>
+</div>`;
+}).join('')+`<div style="grid-column:1/-1;text-align:center;padding:12px;border:1px solid var(--border-lt);border-radius:var(--rx);margin-top:6px">
+<div style="font-size:12px;font-weight:700;color:${color}">${verdict}</div>
+<div style="font-size:11px;color:var(--muted);margin-top:4px">${name} Compliance Readiness Assessment</div>
+</div>`;
+const result=document.getElementById('vendorResult');
+result.classList.add('visible');
+}
+
+function renderUpdates(){
+const g=document.getElementById('updateGrid');
+g.innerHTML=UPDATES_2026.map(u=>`
+<div class="update-card">
+<div class="uc-icon">${u.icon}</div>
+<div class="uc-label">${u.label}</div>
+<div class="uc-title">${u.title}</div>
+<div class="uc-old">Before: ${u.old}</div>
+<div class="uc-new">Now: ${u.nw}</div>
+<div class="uc-deadline">📅 ${u.deadline}</div>
+</div>`).join('');
+}
+
+function renderGlossary(){
+const g=document.getElementById('glossaryGrid');
+g.innerHTML=GLOSSARY.map(gl=>`
+<div class="gloss-card" onclick="this.classList.toggle('open')">
+<div class="gloss-term">${gl.term}<span class="expand">▾</span></div>
+${gl.abbr!=='—'?`<div class="gloss-abbr">${gl.abbr}</div>`:''}
+<div class="gloss-short">${gl.short}</div>
+<div class="gloss-detail">
+${gl.detail}
+<div class="gloss-analogy"><strong>🔑 Analogy:</strong> ${gl.analogy}</div>
+</div>
+</div>`).join('');
+}
+
+// ═════════════════════════════════════════
+// VIEW SWITCHING
+// ═════════════════════════════════════════
+function showView(id){
+document.querySelectorAll('.view-tab').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('.view-panel').forEach(p=>p.style.display='none');
+event.target.classList.add('active');
+document.getElementById('view-'+id).style.display='block';
+}
+
+// ═════════════════════════════════════════
+// INIT
+// ═════════════════════════════════════════
+renderPillars();
+renderScenarios();
+renderChecklist();
+renderRiskAnalyzer();
+renderVendorEvaluator();
+renderUpdates();
+renderGlossary();
+</script>
+</body>
+</html>
